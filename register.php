@@ -1,5 +1,6 @@
 <?php
-require_once "templates/header.php";
+require_once __DIR__ . "/templates/header.php";
+
 ?>
 
 <section class="vh-100 bg-image"
@@ -49,4 +50,4 @@ require_once "templates/header.php";
   </div>
 </section>
 
-<?php require_once "templates/footer.php" ?>
+<?php require_once __DIR__ . "/templates/footer.php"; ?>

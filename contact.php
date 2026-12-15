@@ -1,5 +1,5 @@
-<?php 
-require_once __DIR__."/templates/header.php"; 
+<?php
+require_once __DIR__ . "/templates/header.php";
 ?>
 
 
@@ -64,5 +64,5 @@ require_once __DIR__."/templates/header.php";
         <input type="submit" name="sendContact" class="btn btn-primary" value="Envoyer">
 
     </form>
-<?php require_once __DIR__."/templates/footer.php"; ?>
+<?php require_once __DIR__ . "/templates/footer.php"; ?>
 

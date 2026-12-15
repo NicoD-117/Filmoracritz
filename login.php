@@ -1,5 +1,5 @@
 <?php
-require_once "templates/header.php";
+require_once __DIR__ . "/templates/header.php";
 
 if (isset($_POST["email"]) && isset($_POST["password"])) {
     $isAllowed = loginUser($pdo, $_POST["email"], $_POST["password"]);
@@ -25,4 +25,4 @@ if (isset($_POST["email"]) && isset($_POST["password"])) {
     </form>
 </div>
 
-<?php require_once "templates/footer.php" ?>
+<?php require_once __DIR__ . "/templates/footer.php"; ?>
