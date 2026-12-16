@@ -16,13 +16,13 @@ require_once __DIR__ . "/templates/header.php";
       <div class="col-lg-6">
         <h1 class="display-5 fw-bold text-body-emphasis lh-1 mb-3">Partager vos avis sur vos films préférés</h1>
         <p class="lead">Découvrez les critiques de la communauté et échangez avec d'autres passionnés de cinéma</p>
-        <a href="critiques.php" class="btn btn-primary">Voir les critiques</a>
+        <a href="films.php" class="btn btn-primary">Voir les films</a>
       </div>
     </div>
 </div>
 
 <div class="container px-4 py-5" id="featured-3">
-    <h2 class="pb-2 border-bottom">Dernières critiques</h2>
+    <h2 class="pb-2 border-bottom">A l'affiche</h2>
     
     <div class="row">
         <?php //< foreach ($movies as $index => $movie): ?>

@@ -27,7 +27,7 @@ $_SESSION['user_id']
 
     <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
         <li><a href="<?= BASE_URL ?>index.php" class="nav-link px-2 link-secondary">Accueil</a></li>
-        <li><a href="<?= BASE_URL ?>critiques.php" class="nav-link px-2">Critiques</a></li>
+        <li><a href="<?= BASE_URL ?>films.php" class="nav-link px-2">Films</a></li>
         <li><a href="<?= BASE_URL ?>contact.php" class="nav-link px-2">Contact</a></li>
       </ul>
 
