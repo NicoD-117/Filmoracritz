@@ -1,30 +1,71 @@
-<?php
- 
-function loginUser(PDO $pdo, string $email, string $password): bool
+<?php 
 
+namespace App\entite;
+
+abstract class User 
 {
 
-    $query = $pdo->prepare("SELECT * FROM user WHERE email = :email");
+    protected ?int $id = null;
+    protected string $pseudo;
+    protected string $email;
+    protected string $mdp;
 
-    $query->bindValue(":email", $email);
+    public function __construct(
 
-    $query->execute();
- 
-    $user = $query->fetch(PDO::FETCH_ASSOC);
- 
-    if ($user && password_verify($password, $user["password"])) {
+        string $pseudo,
+        string $email,
+        string $mdp,
+    ) {
+        $this->pseudo = $pseudo;
+        $this->email = $email;
+        $this->mdp = $mdp;
+    }
 
-        session_regenerate_id(true);
+    // GETTEURS
 
-        $_SESSION["nickname"] = $user["nickname"];
+    public function getId(): ?int
+    {
+        return $this->id;
 
-        return true;
+    }
+    public function getPseudo(): string
+    {
+        return $this->pseudo;
 
-    } else {
+    }
+    public function getEmail(): string
+    {
+        return $this->email;
 
-        return false;
+    }
+    public function getMdp (): string
+    {
+        return $this->mdp;
 
     }
 
+    abstract public function getRole(): string;
+
+    // SETTEURS
+
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function afficheUtilisateur(): void
+    {
+        echo "<table>";
+
+        echo "<tr>";
+        echo "<td>" . htmlspecialchars($this->pseudo) . "</td>";
+        echo "<td>" . htmlspecialchars($this->email) . "</td>";
+        echo "<td>" . htmlspecialchars($this->getRole()) . "</td>";
+        echo "</tr>";
+
+        echo "</table>";
+    }
+
 }
- 
+
+?>
