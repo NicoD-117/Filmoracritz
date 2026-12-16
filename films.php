@@ -18,7 +18,7 @@ try {
 
 require_once __DIR__ . '/templates/header.php';
 ?>
-<h1>Critiques</h1>
+<h1>Films</h1>
 
 <?php if ($error !== ''): ?>
     <p class="alert alert-warning"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
