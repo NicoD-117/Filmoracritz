@@ -1,8 +1,10 @@
-<?php 
+*<?php 
 
 if (session_status() === PHP_SESSION_NONE){
     session_start();
 }
+
+require_once __DIR__ . "/src/config/config.php";
 require_once __DIR__."/src/entite/user.php";
 
 $query = $pdo->prepare("SELECT id, pseudo, email, role FROM users ORDER BY id");
