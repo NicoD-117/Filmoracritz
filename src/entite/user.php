@@ -68,8 +68,11 @@ function loginUser(\PDO $pdo, string $email, string $password): bool
     $user = $query->fetch(\PDO::FETCH_ASSOC);
 
     if ($user && password_verify($password, $user["password"])) {
-        $_SESSION["user_id"] = $user["id"];
-        $_SESSION["pseudo"] = $user["pseudo"];
+
+    session_regenerate_id(true);
+    $_SESSION["user_id"] = $user["id"];
+    $_SESSION["pseudo"] = $user["pseudo"];
+    $_SESSION["role"] = $user["role"];
 
         return true;
     }
@@ -85,6 +88,7 @@ function requireRole(array $rolesAutorises): void
     }
 
     if (!in_array($_SESSION["role"], $rolesAutorises, true)) {
+        http_response_code(403);
         exit("Accès Interdit");
     }
 }

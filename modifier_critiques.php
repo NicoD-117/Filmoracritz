@@ -1,5 +1,7 @@
 <?php
 
+use function App\entite\requireRole;
+
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -13,11 +15,7 @@ require_once __DIR__ . "/src/entite/user.php";
 $pdo = \App\database\Database::getConnection();
 
 
-$roleAutorise = ["user", "critique", "admin"];
-if (!isset($_SESSION["role"]) || !in_array($_SESSION["role"], $roleAutorise, true)) {
-    http_response_code(403);
-    exit("Accès refusé");
-}
+requireRole(["user", "critique", "admin"]);
 
 
 $critiqueId = (int) ($_GET["id"] ?? 0);

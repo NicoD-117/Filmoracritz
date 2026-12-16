@@ -1,5 +1,7 @@
 <?php
 
+use function App\entite\loginUser;
+
 function verifyUserLoginPassword(PDO $pdo, string $email, string $password)
 {
     $query = $pdo->prepare(

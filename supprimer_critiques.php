@@ -1,5 +1,7 @@
 <?php
 
+use function App\entite\requireRole;
+
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -12,11 +14,7 @@ require_once __DIR__ . "/src/entite/user.php";
 $pdo = \App\database\Database::getConnection();
 
 
-$role = $_SESSION["user"]["role"] ?? $_SESSION["role"] ?? null;
-if ($role !== "admin") {
-    header("Location: admin.php");
-    exit;
-}
+requireRole(["admin"]);
 
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
