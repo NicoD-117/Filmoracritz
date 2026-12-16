@@ -87,3 +87,87 @@ background: -webkit-linear-gradient(to right, rgba(132, 250, 176, 1), rgba(143, 
 /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
 background: linear-gradient(to right, rgba(132, 250, 176, 1), rgba(143, 211, 244, 1))
 }
+
+body{
+    margin-top:20px;
+    background:#ebeef0;
+}
+
+.formulaire-avis {
+    border-radius: 12px;
+}
+
+.stars {
+    display: flex;
+    gap: 5px;
+}
+
+.star {
+    font-size: 2rem;
+    cursor: pointer;
+    color: #ccc;
+    transition: color 0.2s ease;
+}
+
+.star.active {
+    color: #ffc107;
+}
+
+.star:hover {
+    color: #ffd95a;
+}
+
+.avis-film {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+
+.avis-film strong {
+    font-size: 1.1rem;
+}
+
+.note-film {
+    color: #ffc107;
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.actions-avis {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.film-infos {
+    background-color: #f8f9fa;
+    border-left: 4px solid #0d6efd;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.film-infos p {
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.card-img-top {
+    border-radius: 10px;
+}
+
+.film-infos strong {
+    color: #0d6efd;
+}
+
+.utile.active-vote {
+    background-color: #198754;
+    color: white;
+}
+
+.pasUtile.active-vote {
+    background-color: #dc3545;
+    color: white;
+}
