@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/inscription.php";
 require_once __DIR__ . "/templates/header.php";
 
 ?>
@@ -13,20 +14,31 @@ require_once __DIR__ . "/templates/header.php";
             <div class="card-body p-5">
               <h2 class="text-uppercase text-center mb-5">Crée un compte</h2>
 
-              <form>
+              <?php foreach ($errors as $error): ?>
+                <div class="alert alert-danger" role="alert">
+                  <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+                </div>
+              <?php endforeach; ?>
+              <?php foreach ($messages as $message): ?>
+                <div class="alert alert-success" role="status">
+                  <?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?>
+                </div>
+              <?php endforeach; ?>
+
+              <form method="post" action="register.php">
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="text" id="form3Example1cg" class="form-control form-control-lg" />
+                  <input type="text" name="pseudo" id="form3Example1cg" required class="form-control form-control-lg" />
                   <label class="form-label" for="form3Example1cg">Pseudo</label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="email" id="form3Example3cg" class="form-control form-control-lg" />
+                  <input type="email" name="email" id="form3Example3cg" required class="form-control form-control-lg" />
                   <label class="form-label" for="form3Example3cg">Email</label>
                 </div>
 
                 <div data-mdb-input-init class="form-outline mb-4">
-                  <input type="password" id="form3Example4cg" class="form-control form-control-lg" />
+                  <input type="password" name="password" id="form3Example4cg" required class="form-control form-control-lg" />
                   <label class="form-label" for="form3Example4cg">Mot de passe</label>
                 </div>
 

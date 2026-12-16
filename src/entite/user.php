@@ -1,0 +1,71 @@
+<?php 
+
+namespace App\entite;
+
+abstract class User 
+{
+
+    protected ?int $id = null;
+    protected string $pseudo;
+    protected string $email;
+    protected string $mdp;
+
+    public function __construct(
+
+        string $pseudo,
+        string $email,
+        string $mdp,
+    ) {
+        $this->pseudo = $pseudo;
+        $this->email = $email;
+        $this->mdp = $mdp;
+    }
+
+    // GETTEURS
+
+    public function getId(): ?int
+    {
+        return $this->id;
+
+    }
+    public function getPseudo(): string
+    {
+        return $this->pseudo;
+
+    }
+    public function getEmail(): string
+    {
+        return $this->email;
+
+    }
+    public function getMdp (): string
+    {
+        return $this->mdp;
+
+    }
+
+    abstract public function getRole(): string;
+
+    // SETTEURS
+
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function afficheUtilisateur(): void
+    {
+        echo "<table>";
+
+        echo "<tr>";
+        echo "<td>" . htmlspecialchars($this->pseudo) . "</td>";
+        echo "<td>" . htmlspecialchars($this->email) . "</td>";
+        echo "<td>" . htmlspecialchars($this->getRole()) . "</td>";
+        echo "</tr>";
+
+        echo "</table>";
+    }
+
+}
+
+?>

@@ -3,7 +3,6 @@ session_start();
 
 require_once __DIR__ . "/../src/config/config.php";
 
-$_SESSION['user_id']
 ?>
 
 <!DOCTYPE html>

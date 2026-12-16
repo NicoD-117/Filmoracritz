@@ -30,8 +30,8 @@ require_once __DIR__ . "/templates/header.php";
           <div class="card w-100">
             <img src="https://placehold.co/600x400?text=Exemple" class="card-img-top" alt="Exemple">
             <div class="card-body">
-              <h5 class="card-title">Titre</h5>
-              <a href="movie_critique.php" class="btn btn-primary">Voir la fiche</a>
+              <h5 class="card-title">Saw</h5>
+              <a href="movie_critique.php?id=2" class="btn btn-primary">Voir la fiche</a>
             </div>
           </div>
         </div>
@@ -48,8 +48,8 @@ require_once __DIR__ . "/templates/header.php";
           <div class="card w-100">
             <img src="https://placehold.co/600x400?text=Exemple" class="card-img-top" alt="Exemple">
             <div class="card-body">
-              <h5 class="card-title">Titre</h5>
-              <a href="movie_critique.php" class="btn btn-primary">Voir la fiche</a>
+              <h5 class="card-title">Titanic</h5>
+              <a href="movie_critique.php?id=3" class="btn btn-primary">Voir la fiche</a>
             </div>
           </div>
         </div>

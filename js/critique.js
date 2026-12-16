@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
             bloc.innerHTML = `
                 <div class="d-flex justify-content-between">
 
-                    <strong>${pseudoUtilisateur}</strong>
+                    <strong class="auteur-avis"></strong>
 
                     <small>${date}</small>
 
@@ -99,9 +99,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     ${etoiles}
                 </div>
 
-                <p class="mt-3">
-                    ${avisTexte}
-                </p>
+                <p class="mt-3 texte-avis"></p>
 
                 <div class="actions-avis">
 
@@ -124,6 +122,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
             `;
 
+            bloc.querySelector(".auteur-avis").textContent = pseudoUtilisateur;
+            bloc.querySelector(".texte-avis").textContent = avisTexte;
+
+            document.getElementById("aucunAvis")?.remove();
             document
                 .getElementById("listeAvis")
                 .prepend(bloc);
