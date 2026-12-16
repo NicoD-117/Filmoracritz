@@ -1,5 +1,8 @@
 <?php
 require_once __DIR__ . "/templates/header.php";
+//require_once __DIR__ . "/libs/pdo.php";
+//require_once __DIR__ . "/libs/user.php";
+require_once __DIR__ . "/src/config/config.php";
 ?>
 
 

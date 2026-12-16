@@ -31,8 +31,8 @@ require_once __DIR__ . "/templates/header.php";
                 </div>
 
                 <div class="d-flex justify-content-center">
-                  <button  type="button" data-mdb-button-init
-                    data-mdb-ripple-init class="btn btn-success btn-block btn-lg gradient-custom-4 text-body">S'inscrire</button>
+                  <input  type="submit" name="addUser" data-mdb-button-init
+                    data-mdb-ripple-init class="btn btn-success btn-block btn-lg gradient-custom-4 text-body" value="S'inscrire">
                 </div>
 
                 <p class="text-center text-muted mt-5 mb-0">Vous avez déjà un compte ? 
