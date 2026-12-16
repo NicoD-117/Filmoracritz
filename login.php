@@ -3,7 +3,7 @@ require_once __DIR__ . "/templates/header.php";
 //require_once __DIR__ . "/libs/pdo.php";
 //require_once __DIR__ . "/libs/user.php";
 
-if (isset($_POST["email"]) && isset($_POST["password"])) {
+/**if (isset($_POST["email"]) && isset($_POST["password"])) {
     $isAllowed = loginUser($pdo, $_POST["email"], $_POST["password"]);
 
     if($isAllowed){
@@ -11,7 +11,7 @@ if (isset($_POST["email"]) && isset($_POST["password"])) {
     }
 }
 
-?>
+*/?>
 
 
 <div class="container">

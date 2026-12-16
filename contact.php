@@ -17,7 +17,7 @@ require_once __DIR__ . "/src/config/config.php";
         if (!isset($_POST["message"]) || $_POST["message"] == "") {
             $errors[] = "Le message ne doit pas être vide";
         }
-        if (!$errors) {
+        /**if (!$errors) {
             $to = _APP_EMAIL_;
             $email = filter_var($_POST["email"], FILTER_SANITIZE_EMAIL);
             $subject = "[TechTrendz] Formulaire de contact";
@@ -26,16 +26,16 @@ require_once __DIR__ . "/src/config/config.php";
             $headers = "From: "._APP_EMAIL_ . "\r\n" .
                         "MIME-Version: 1.0" . "\r\n" .
                         "Content-type: text/html; charset=utf-8";
-    
-    
-    
-            if(mail($to, $subject, $emailContent, $headers)) {
-                $messages[] = "Votre email a bien été envoyé";
-    
-            } else {
-                $errors[] = "Une erreur s'est produite durant l'envoi";
-            }
-        }
+                        
+                        
+                        if(mail($to, $subject, $emailContent, $headers)) {
+                            $messages[] = "Votre email a bien été envoyé";
+                            
+                            } else {
+                                $errors[] = "Une erreur s'est produite durant l'envoi";
+                            }
+            */
+        //}
 
     }
 
