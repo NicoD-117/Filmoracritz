@@ -39,5 +39,10 @@ class CritiqueControleur
         return $this->serviceCritique->creerCritique($titre,$contenu,$note,$createur);
     }
 
+    public function deleteCritique(int $id): void
+    {
+        $this->serviceCritique->deleteCritique($id);
+    }
+
 }
 ?>

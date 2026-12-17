@@ -1,16 +1,17 @@
 <?php
 
-use App\Database\Database;
-use App\Repository\CritiqueRepository;
-use App\Repository\FilmRepository;
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-require_once __DIR__ . '/src/database/pdo.php';
+require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/src/Repository/FilmRepository.php';
 require_once __DIR__ . '/src/Repository/CritiqueRepository.php';
+
+use App\database\Database;
+use App\Repository\CritiqueRepository;
+use App\Repository\FilmRepository;
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 $film = null;
