@@ -1,3 +1,7 @@
+/* =========================
+   COULEURS DU SITE
+========================= */
+
 :root {
     --primary: #3193cc;
     --secondary: #81DD90;
@@ -7,12 +11,18 @@
     --info: #17a2b8;
     --light: #f8f9fa;
     --dark: #343a40;
+
     --bs-nav-link-color: var(--primary);
     --bs-link-color: var(--primary);
     --bs-link-hover-color: var(--secondary);
 }
 
-  .btn-primary {
+
+/* =========================
+   BOUTONS BOOTSTRAP
+========================= */
+
+.btn-primary {
     --bs-btn-color: #fff;
     --bs-btn-bg: var(--primary);
     --bs-btn-border-color: var(--primary);
@@ -52,50 +62,167 @@
     --bs-nav-pills-link-active-bg: var(--primary);
 }
 
+
+/* =========================
+   STYLE GENERAL
+========================= */
+
+body {
+    margin-top: 20px;
+    background: #ebeef0;
+}
+
 h1 {
-  color: var(--primary);
+    color: var(--primary);
 }
 
 h2, h3 {
     color: var(--secondary);
 }
 
+
+/* =========================
+   IMAGES DES FILMS
+========================= */
+
 .card-img-top {
     width: 100%;
     height: 15vw;
     object-fit: cover;
+    border-radius: 10px;
 }
 
+
+/* =========================
+   DEGRADES
+========================= */
+
 .gradient-custom-3 {
-/* fallback for old browsers */
-background: #84fab0;
+    background: #84fab0;
 
-/* Chrome 10-25, Safari 5.1-6 */
-background: -webkit-linear-gradient(to right, rgba(132, 250, 176, 0.5), rgba(143, 211, 244, 0.5));
+    background: -webkit-linear-gradient(
+        to right,
+        rgba(132, 250, 176, 0.5),
+        rgba(143, 211, 244, 0.5)
+    );
 
-/* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-background: linear-gradient(to right, rgba(132, 250, 176, 0.5), rgba(143, 211, 244, 0.5))
+    background: linear-gradient(
+        to right,
+        rgba(132, 250, 176, 0.5),
+        rgba(143, 211, 244, 0.5)
+    );
 }
 
 .gradient-custom-4 {
-/* fallback for old browsers */
-background: #84fab0;
+    background: #84fab0;
 
-/* Chrome 10-25, Safari 5.1-6 */
-background: -webkit-linear-gradient(to right, rgba(132, 250, 176, 1), rgba(143, 211, 244, 1));
+    background: -webkit-linear-gradient(
+        to right,
+        rgba(132, 250, 176, 1),
+        rgba(143, 211, 244, 1)
+    );
 
-/* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-background: linear-gradient(to right, rgba(132, 250, 176, 1), rgba(143, 211, 244, 1))
+    background: linear-gradient(
+        to right,
+        rgba(132, 250, 176, 1),
+        rgba(143, 211, 244, 1)
+    );
 }
 
-body{
-    margin-top:20px;
-    background:#ebeef0;
+
+/* =========================
+   INFORMATIONS DU FILM
+========================= */
+
+.film-infos {
+    background-color: #f8f9fa;
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    border-radius: 8px;
 }
+
+.film-infos p {
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.film-infos strong {
+    color: var(--primary);
+}
+
+
+/* =========================
+   EVALUATION MOYENNE DU FILM
+========================= */
+
+.film-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 15px 0;
+    padding: 12px 0;
+}
+
+/* Etoiles de la moyenne */
+
+.rating-stars {
+    color: #ffc107;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+/* Moyenne sur 5 */
+
+.rating-score {
+    color: var(--dark);
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* Nombre de critiques */
+
+.rating-count {
+    color: #6c757d;
+    font-size: 0.95rem;
+}
+
+/* Affichage sur mobile */
+
+@media (max-width: 576px) {
+
+    .film-rating {
+        gap: 8px;
+    }
+
+    .rating-stars {
+        font-size: 1.5rem;
+    }
+
+    .rating-score {
+        font-size: 1.1rem;
+    }
+
+    .rating-count {
+        font-size: 0.85rem;
+    }
+}
+
+
+/* =========================
+   FORMULAIRE DES AVIS
+========================= */
 
 .formulaire-avis {
     border-radius: 12px;
 }
+
+
+/* =========================
+   ETOILES INTERACTIVES
+========================= */
 
 .stars {
     display: flex;
@@ -109,20 +236,31 @@ body{
     transition: color 0.2s ease;
 }
 
+/* Etoiles selectionnees */
+
 .star.active {
     color: #ffc107;
 }
+
+/* Survol des etoiles */
 
 .star:hover {
     color: #ffd95a;
 }
 
+
+/* =========================
+   AFFICHAGE DES CRITIQUES
+========================= */
+
 .avis-film {
     background: #fff;
     border: 1px solid #ddd;
     border-radius: 12px;
+
     padding: 20px;
     margin-bottom: 20px;
+
     box-shadow: 0 2px 6px rgba(0,0,0,.1);
 }
 
@@ -130,42 +268,34 @@ body{
     font-size: 1.1rem;
 }
 
+/* Note attribuee par un utilisateur */
+
 .note-film {
     color: #ffc107;
     font-size: 1.2rem;
     margin: 10px 0;
 }
 
+
+/* =========================
+   LIKE / DISLIKE
+========================= */
+
 .actions-avis {
     margin-top: 15px;
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
-.film-infos {
-    background-color: #f8f9fa;
-    border-left: 4px solid #0d6efd;
-    padding: 15px;
-    border-radius: 8px;
-}
-
-.film-infos p {
-    margin-bottom: 8px;
-    font-size: 1rem;
-}
-
-.card-img-top {
-    border-radius: 10px;
-}
-
-.film-infos strong {
-    color: #0d6efd;
-}
+/* Like selectionne */
 
 .utile.active-vote {
     background-color: #198754;
     color: white;
 }
+
+/* Dislike selectionne */
 
 .pasUtile.active-vote {
     background-color: #dc3545;
