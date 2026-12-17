@@ -36,17 +36,27 @@ require __DIR__ . "/templates/header.php";
 <table border="1" cellpadding="5">
 
     <tr>
-        <th>ID</th><th>pseudo</th><th>Email</th><th>Role</th>
+        <th>ID</th><th>pseudo</th><th>Email</th><th>Role</th><th>Actions</th>
     </tr>
 </table>
 
 <?php foreach ($users as $u): ?>
 <tr>
     <td><?= $u["id"] ?></td>
-    <!
     <td><?= htmlspecialchars($u["pseudo"]) ?></td>
     <td><?= htmlspecialchars($u["email"]) ?></td>
     <td><?= htmlspecialchars($u["role"]) ?></td>
+    <td>
+        <a href="modifier_utilisateur.php?id=<?= $u["id"] ?>">Modifier</a>
+        
+        <form method="Post" action="supprimer_utilisateur.php" style="display:inline"
+            onsubmit="return confirm('Supprimer cet utilisateur ?');">
+            <input type="hidden" name="id" value="<?= $u["id"] ?>">
+            <button type="submit">Supprimer</button>
+        </form>    
+    
+    </td>
+    </td>
 </tr>
 <?php endforeach; ?>
 </table>
@@ -68,11 +78,15 @@ require __DIR__ . "/templates/header.php";
             <td>
                 <a href="modifier_critique.php?id=<?= $c["id"] ?>">Modifier</a>
 
-                <!-- Supprimer est un formulaire (POST) : plus sûr qu'un simple lien -->
+                
                 <form method="POST" action="supprimer_critique.php" style="display:inline"
                       onsubmit="return confirm('Supprimer cette critique ?');">
                     <input type="hidden" name="id" value="<?= $c["id"] ?>">
                     <button type="submit">Supprimer</button>
+                   <form method="POST" action="epingler_critique.php" style="display:inline;">
+                    <input type="hidden" name="id" value="<?= $c["id"] ?>">
+                    <button type="submit">Epingler / Désépingler</button>
+                   </form>
                 </form>
             </td>
         </tr>
