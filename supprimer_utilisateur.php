@@ -6,8 +6,13 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/src/config/config.php';
 
-if (!isset($pdo) && isset($conn) && $conn instanceof PDO) {
-    $pdo = $conn;
+if (!isset($pdo) || !($pdo instanceof PDO)) {
+    if (isset($conn) && $conn instanceof PDO) {
+        $pdo = $conn;
+    } else {
+        http_response_code(500);
+        exit('Connexion à la base de données indisponible.');
+    }
 }
 
 if (!isset($_SESSION['user']['role']) || $_SESSION['user']['role'] !== 'admin') {
