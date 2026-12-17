@@ -1,5 +1,5 @@
 <?php
-
+ 
 function verifyUserLoginPassword(PDO $pdo, string $email, string $password)
 {
     $query = $pdo->prepare(
@@ -7,23 +7,23 @@ function verifyUserLoginPassword(PDO $pdo, string $email, string $password)
     );
     $query->bindValue(':email', $email);
     $query->execute();
-
+ 
     $user = $query->fetch(PDO::FETCH_ASSOC);
-
+ 
     if ($user && password_verify($password, $user['password'])) {
         unset($user['password']);
         return $user;
     }
-
+ 
     return false;
 }
-
+ 
 $errors = [];
-
+ 
 if (isset($_POST['email']) && isset($_POST['password'])) {
     $email = $_POST['email'];
     $password = $_POST['password'];
-
+ 
     if (!is_string($email) || !filter_var($email, FILTER_VALIDATE_EMAIL) ||
         !is_string($password) || $password === '') {
         $errors[] = 'Email ou mot de passe incorrect';
@@ -32,7 +32,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
         require_once __DIR__ . '/src/database/pdo.php';
         $pdo = \App\database\Database::getConnection();
         $user = verifyUserLoginPassword($pdo, $email, $password);
-
+ 
             if ($user) {
             if (session_start() && session_regenerate_id(true)) {
                 $_SESSION['user'] = $user;
@@ -40,7 +40,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                 header('Location: index.php');
                 exit;
                 }
-
+ 
             $errors[] = 'Impossible d’ouvrir la session';
             } else {
             $errors[] = 'Email ou mot de passe incorrect';
@@ -50,10 +50,10 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
         }
     }
 }
-
+ 
 require_once __DIR__ . '/templates/header.php';
 ?>
-
+ 
 <div class="container">
     <?php foreach ($errors as $error): ?>
     <div class="alert alert-danger">
@@ -68,5 +68,6 @@ require_once __DIR__ . '/templates/header.php';
         <button class="w-100 mb-2 btn btn-lg rounded-3 btn-primary" type="submit" id="loginAdmin">Se connecter en tant qu'Admin</button>
     </form>
 </div>
-
+ 
 <?php require_once __DIR__ . "/templates/footer.php"; ?>
+ 

@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . "/inscription.php";
 require_once __DIR__ . "/templates/header.php";
