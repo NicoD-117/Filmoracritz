@@ -45,8 +45,13 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             $_SESSION['pseudo'] = $user['pseudo'];
             $_SESSION['nickname'] = $user['pseudo'];
             $_SESSION['role'] = $user['role'];
-
-            header('Location: index.php');
+        
+    if ($user['role'] === 'admin') {
+    header('Location: admin.php');
+} else {
+    header('Location: index.php');
+}
+exit;
             exit;
 
             } else {
