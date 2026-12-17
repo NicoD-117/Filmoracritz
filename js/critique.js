@@ -1,292 +1,385 @@
 console.log("critique.js chargé");
 
-document.addEventListener("DOMContentLoaded", function () {
+// Empêche une double initialisation du JavaScript
+if (!window.critiqueInitialise) {
 
-    let note = 0;
+    window.critiqueInitialise = true;
 
-    const stars = document.querySelectorAll(".star");
+    function initialiserCritiques() {
 
-    // =========================
-    // Gestion des étoiles
-    // =========================
+        let note = 0;
 
-    stars.forEach(star => {
+        const stars = document.querySelectorAll(".star");
 
-        star.addEventListener("click", function () {
+        const connecte =
+            typeof estConnecte !== "undefined" && estConnecte === true;
 
-            const nouvelleNote = parseInt(this.dataset.note);
 
-            if (note === nouvelleNote) {
+        // =========================
+        // GESTION DES ÉTOILES
+        // =========================
 
-                note = 0;
+        stars.forEach(star => {
+
+            star.addEventListener("click", function () {
+
+                const nouvelleNote = parseInt(this.dataset.note, 10);
+
+                if (note === nouvelleNote) {
+
+                    note = 0;
+
+                } else {
+
+                    note = nouvelleNote;
+
+                }
 
                 stars.forEach(s => {
-                    s.classList.remove("active");
+
+                    const valeur = parseInt(s.dataset.note, 10);
+
+                    if (valeur <= note) {
+
+                        s.classList.add("active");
+
+                    } else {
+
+                        s.classList.remove("active");
+
+                    }
+
                 });
-
-                return;
-            }
-
-            note = nouvelleNote;
-
-            stars.forEach(s => {
-                s.classList.remove("active");
-            });
-
-            stars.forEach(s => {
-
-                if (parseInt(s.dataset.note) <= note) {
-                    s.classList.add("active");
-                }
 
             });
 
         });
 
-    });
 
-    // =========================
-    // Publication d'un avis
-    // =========================
+        // =========================
+        // PUBLICATION D'UNE CRITIQUE
+        // =========================
 
-    const boutonPublier = document.getElementById("publier");
+        const boutonPublier = document.getElementById("publier");
 
-    if (boutonPublier) {
+        if (boutonPublier) {
 
-        boutonPublier.addEventListener("click", function () {
+            boutonPublier.addEventListener("click", function () {
 
-            const avisField =
-                document.getElementById("avis");
+                // Vérification de la connexion
+                if (!connecte) {
 
-            const avisTexte =
-                avisField.value.trim();
+                    alert("Vous devez être connecté pour publier une critique.");
 
-            if (avisTexte === "" || note === 0) {
+                    return;
+                }
 
-                alert(
-                    "Veuillez saisir un avis et attribuer une note."
-                );
+                const avisField = document.getElementById("avis");
+
+                if (!avisField) {
+                    return;
+                }
+
+                const avisTexte = avisField.value.trim();
+
+                // Vérification du formulaire
+                if (avisTexte === "" || note === 0) {
+
+                    alert("Veuillez saisir un avis et attribuer une note.");
+
+                    return;
+                }
+
+                // Pseudo de l'utilisateur connecté
+                const pseudo =
+                    typeof pseudoUtilisateur === "string"
+                    && pseudoUtilisateur.trim() !== ""
+                        ? pseudoUtilisateur
+                        : "Utilisateur";
+
+                // Date de publication
+                const date = new Date().toLocaleDateString("fr-FR");
+
+                // Création des étoiles
+                let etoiles = "";
+
+                for (let i = 1; i <= 5; i++) {
+
+                    etoiles += i <= note ? "★" : "☆";
+
+                }
+
+
+                // =========================
+                // CRÉATION DU BLOC CRITIQUE
+                // =========================
+
+                const bloc = document.createElement("article");
+
+                bloc.classList.add("avis-film");
+
+                bloc.dataset.vote = "";
+
+                bloc.innerHTML = `
+
+                    <!-- PSEUDO -->
+                    <div class="d-flex justify-content-between">
+
+                        <strong class="auteur-avis"></strong>
+
+                    </div>
+
+                    <!-- DATE -->
+                    <div class="d-flex justify-content-between">
+
+                        <small class="text-muted date-avis"></small>
+
+                    </div>
+
+                    <!-- NOTE -->
+                    <div class="note-film"></div>
+
+                    <!-- TITRE -->
+                    <h5 class="card-title titre-avis"></h5>
+
+                    <!-- CONTENU -->
+                    <p class="mt-3 texte-avis"></p>
+
+                    <!-- LIKE / DISLIKE -->
+                    <div class="actions-avis">
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-success btn-sm utile">
+
+                            👍 Utile (<span>0</span>)
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-danger btn-sm pasUtile">
+
+                            👎 Pas utile (<span>0</span>)
+
+                        </button>
+
+                    </div>
+                `;
+
+
+                // =========================
+                // REMPLISSAGE DES INFORMATIONS
+                // =========================
+
+                bloc.querySelector(".auteur-avis").textContent = pseudo;
+
+                bloc.querySelector(".date-avis").textContent = date;
+
+                bloc.querySelector(".note-film").textContent = etoiles;
+
+                bloc.querySelector(".titre-avis").textContent =
+                    "Avis sur le film";
+
+                bloc.querySelector(".texte-avis").textContent = avisTexte;
+
+
+                // =========================
+                // AFFICHAGE DE LA CRITIQUE
+                // =========================
+
+                const listeAvis = document.getElementById("listeAvis");
+
+                if (!listeAvis) {
+                    return;
+                }
+
+                // Supprimer le message "Aucune critique"
+                document.getElementById("aucunAvis")?.remove();
+
+                // Ajouter la nouvelle critique
+                listeAvis.prepend(bloc);
+
+
+                // =========================
+                // RÉINITIALISATION DU FORMULAIRE
+                // =========================
+
+                avisField.value = "";
+
+                note = 0;
+
+                stars.forEach(star => {
+
+                    star.classList.remove("active");
+
+                });
+
+            });
+
+        }
+
+
+        // =========================
+        // GESTION LIKE / DISLIKE
+        // =========================
+
+        document.addEventListener("click", function (e) {
+
+            // Vérifier qu'un bouton de vote a été cliqué
+            const bouton = e.target.closest(".utile, .pasUtile");
+
+            if (!bouton) {
+                return;
+            }
+
+            // Empêcher les visiteurs de voter
+            if (!connecte) {
+
+                alert("Vous devez être connecté pour voter sur les critiques.");
 
                 return;
             }
 
-            const date =
-                new Date().toLocaleDateString();
+            // Récupérer la critique concernée
+            const avis = bouton.closest(".avis-film");
 
-            let etoiles = "";
-
-            for (let i = 0; i < note; i++) {
-                etoiles += "★";
+            if (!avis) {
+                return;
             }
 
-            const bloc =
-                document.createElement("div");
+            // Récupérer les boutons
+            const btnLike = avis.querySelector(".utile");
 
-            bloc.classList.add("avis-film");
+            const btnDislike = avis.querySelector(".pasUtile");
 
-            bloc.dataset.vote = "";
+            if (!btnLike || !btnDislike) {
+                return;
+            }
 
-            bloc.innerHTML = `
-                <div class="d-flex justify-content-between">
+            // Récupérer les compteurs
+            const compteurLike = btnLike.querySelector("span");
 
-                    <strong class="auteur-avis"></strong>
+            const compteurDislike = btnDislike.querySelector("span");
 
-                    <small>${date}</small>
+            if (!compteurLike || !compteurDislike) {
+                return;
+            }
 
-                </div>
+            // Vote actuellement sélectionné
+            const ancienVote = avis.dataset.vote || "";
 
-                <div class="note-film">
-                    ${etoiles}
-                </div>
+            // Vote demandé
+            const nouveauVote = bouton.classList.contains("utile")
+                ? "like"
+                : "dislike";
 
-                <p class="mt-3 texte-avis"></p>
 
-                <div class="actions-avis">
+            // =========================
+            // RETIRER SON VOTE
+            // =========================
 
-                    <button
-                        class="btn btn-outline-success btn-sm utile">
+            if (ancienVote === nouveauVote) {
 
-                        👍 Utile
-                        (<span>0</span>)
+                if (nouveauVote === "like") {
 
-                    </button>
+                    compteurLike.textContent = Math.max(
+                        0,
+                        Number(compteurLike.textContent) - 1
+                    );
 
-                    <button
-                        class="btn btn-outline-danger btn-sm pasUtile">
+                } else {
 
-                        👎 Pas utile
-                        (<span>0</span>)
+                    compteurDislike.textContent = Math.max(
+                        0,
+                        Number(compteurDislike.textContent) - 1
+                    );
 
-                    </button>
+                }
 
-                </div>
-            `;
+                avis.dataset.vote = "";
 
-            bloc.querySelector(".auteur-avis").textContent = pseudoUtilisateur;
-            bloc.querySelector(".texte-avis").textContent = avisTexte;
+                bouton.classList.remove("active-vote");
 
-            document.getElementById("aucunAvis")?.remove();
-            document
-                .getElementById("listeAvis")
-                .prepend(bloc);
+                return;
+            }
 
-            avisField.value = "";
 
-            note = 0;
+            // =========================
+            // RETIRER L'ANCIEN VOTE
+            // =========================
 
-            stars.forEach(star => {
-                star.classList.remove("active");
-            });
+            if (ancienVote === "like") {
+
+                compteurLike.textContent = Math.max(
+                    0,
+                    Number(compteurLike.textContent) - 1
+                );
+
+                btnLike.classList.remove("active-vote");
+
+            }
+
+            if (ancienVote === "dislike") {
+
+                compteurDislike.textContent = Math.max(
+                    0,
+                    Number(compteurDislike.textContent) - 1
+                );
+
+                btnDislike.classList.remove("active-vote");
+
+            }
+
+
+            // =========================
+            // AJOUTER LE NOUVEAU VOTE
+            // =========================
+
+            if (nouveauVote === "like") {
+
+                compteurLike.textContent =
+                    Number(compteurLike.textContent) + 1;
+
+                btnLike.classList.add("active-vote");
+
+                btnDislike.classList.remove("active-vote");
+
+            } else {
+
+                compteurDislike.textContent =
+                    Number(compteurDislike.textContent) + 1;
+
+                btnDislike.classList.add("active-vote");
+
+                btnLike.classList.remove("active-vote");
+
+            }
+
+
+            // Enregistrer le vote dans la page
+            avis.dataset.vote = nouveauVote;
 
         });
 
     }
 
+
     // =========================
-    // Like / Dislike
+    // INITIALISATION
     // =========================
 
-    document.addEventListener("click", function (e) {
+    if (document.readyState === "loading") {
 
-        const btnUtile =
-            e.target.closest(".utile");
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialiserCritiques
+        );
 
-        const btnPasUtile =
-            e.target.closest(".pasUtile");
+    } else {
 
-        if (!btnUtile && !btnPasUtile) {
-            return;
-        }
+        initialiserCritiques();
 
-        if (!estConnecte) {
+    }
 
-            alert(
-                "Vous devez être connecté pour voter sur les avis."
-            );
-
-            return;
-        }
-
-        const avis =
-            (btnUtile || btnPasUtile)
-                .closest(".avis-film");
-
-        if (!avis) {
-            return;
-        }
-
-        let vote = avis.dataset.vote || "";
-
-        // =====================
-        // LIKE
-        // =====================
-
-        if (btnUtile) {
-
-            const compteurLike =
-                btnUtile.querySelector("span");
-
-            const btnDislike =
-                avis.querySelector(".pasUtile");
-
-            const compteurDislike =
-                btnDislike.querySelector("span");
-
-            if (vote === "like") {
-
-                compteurLike.textContent =
-                    Math.max(
-                        0,
-                        Number(compteurLike.textContent) - 1
-                    );
-
-                avis.dataset.vote = "";
-
-                btnUtile.classList.remove(
-                    "active-vote"
-                );
-
-                return;
-            }
-
-            if (vote === "dislike") {
-
-                compteurDislike.textContent =
-                    Math.max(
-                        0,
-                        Number(compteurDislike.textContent) - 1
-                    );
-
-                btnDislike.classList.remove(
-                    "active-vote"
-                );
-            }
-
-            compteurLike.textContent =
-                Number(compteurLike.textContent) + 1;
-
-            avis.dataset.vote = "like";
-
-            btnUtile.classList.add(
-                "active-vote"
-            );
-        }
-
-        // =====================
-        // DISLIKE
-        // =====================
-
-        if (btnPasUtile) {
-
-            const compteurDislike =
-                btnPasUtile.querySelector("span");
-
-            const btnLike =
-                avis.querySelector(".utile");
-
-            const compteurLike =
-                btnLike.querySelector("span");
-
-            if (vote === "dislike") {
-
-                compteurDislike.textContent =
-                    Math.max(
-                        0,
-                        Number(compteurDislike.textContent) - 1
-                    );
-
-                avis.dataset.vote = "";
-
-                btnPasUtile.classList.remove(
-                    "active-vote"
-                );
-
-                return;
-            }
-
-            if (vote === "like") {
-
-                compteurLike.textContent =
-                    Math.max(
-                        0,
-                        Number(compteurLike.textContent) - 1
-                    );
-
-                btnLike.classList.remove(
-                    "active-vote"
-                );
-            }
-
-            compteurDislike.textContent =
-                Number(compteurDislike.textContent) + 1;
-
-            avis.dataset.vote = "dislike";
-
-            btnPasUtile.classList.add(
-                "active-vote"
-            );
-        }
-
-    });
-
-});
+}

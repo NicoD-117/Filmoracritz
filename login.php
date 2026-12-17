@@ -34,19 +34,26 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
         $user = verifyUserLoginPassword($pdo, $email, $password);
  
             if ($user) {
-            if (session_start() && session_regenerate_id(true)) {
-                $_SESSION['user'] = $user;
-                $_SESSION['nickname'] = $user['pseudo'];
-                header('Location: index.php');
-                exit;
+                if (session_status() === PHP_SESSION_NONE) {
+                    session_start();
                 }
- 
-            $errors[] = 'Impossible d’ouvrir la session';
+            
+            session_regenerate_id(true);
+
+            $_SESSION['user'] = $user;
+            $_SESSION['user_id'] = (int) $user['id'];
+            $_SESSION['pseudo'] = $user['pseudo'];
+            $_SESSION['nickname'] = $user['pseudo'];
+            $_SESSION['role'] = $user['role'];
+
+            header('Location: index.php');
+            exit;
+
             } else {
-            $errors[] = 'Email ou mot de passe incorrect';
+                $errors[] = 'Email ou mot de passe incorrect';
             }
         } catch (RuntimeException $e) {
-        $errors[] = 'Connexion indisponible pour le moment';
+            $errors[] = 'Connexion indisponible pour le moment';
         }
     }
 }
@@ -64,10 +71,12 @@ require_once __DIR__ . '/templates/header.php';
         <div class="form-floating mb-3"> <input name="email" type="email" class="form-control rounded-3" id="floatingInput" placeholder="name@example.com"> <label for="floatingInput">Email address</label> </div>
         <div class="form-floating mb-3"> <input name="password" type="password" class="form-control rounded-3" id="floatingPassword" placeholder="Password"> <label for="floatingPassword">Password</label> </div>
         <button class="w-100 mb-2 btn btn-lg rounded-3 btn-primary" type="submit">Se connecter</button>
-        <button class="w-100 mb-2 btn btn-lg rounded-3 btn-primary" type="submit" id="loginUser">Se connecter en tant qu'Utilisateur</button>
-        <button class="w-100 mb-2 btn btn-lg rounded-3 btn-primary" type="submit" id="loginAdmin">Se connecter en tant qu'Admin</button>
+        <button class="w-100 mb-2 btn btn-lg rounded-3 btn-primary" type="button" id="loginUser">Utilisateur</button>
+        <button class="w-100 mb-2 btn btn-lg rounded-3 btn-primary" type="button" id="loginAdmin">Admin</button>
     </form>
 </div>
  
+<script src="js/login.js"></script>
+
 <?php require_once __DIR__ . "/templates/footer.php"; ?>
  

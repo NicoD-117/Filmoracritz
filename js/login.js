@@ -1,23 +1,25 @@
-document.getElementById("quickUser")
-.addEventListener("click", function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-    document.getElementById("email").value =
-        "user@filmoracritz.fr";
+    const email = document.getElementById("floatingInput");
+    const password = document.getElementById("floatingPassword");
 
-    document.getElementById("password").value =
-        "user123";
+    const loginUser = document.getElementById("loginUser");
+    const loginAdmin = document.getElementById("loginAdmin");
 
-    document.querySelector("form").submit();
-});
+    // Connexion utilisateur ID 4
+    loginUser.addEventListener("click", function () {
 
-document.getElementById("quickAdmin")
-.addEventListener("click", function () {
+        email.value = "user@test.fr";
+        password.value = "usertest";
 
-    document.getElementById("email").value =
-        "admin@filmoracritz.fr";
+    });
 
-    document.getElementById("password").value =
-        "admin123";
+    // Connexion administrateur ID 5
+    loginAdmin.addEventListener("click", function () {
 
-    document.querySelector("form").submit();
+        email.value = "admin@test.fr";
+        password.value = "admintest";
+
+    });
+
 });

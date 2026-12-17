@@ -29,7 +29,7 @@ class CritiqueRepository
     public function findById(int $id): ?array
     {
         $query = $this->pdo->prepare(
-            'SELECT c.titre, c.contenu, c.note, f.title AS film, u.pseudo
+            'SELECT c.titre, c.contenu, c.note, c.created_at, f.title AS film, u.pseudo
              FROM critiques as c
              JOIN films f ON f.id = c.film_id
              JOIN users u ON u.id = c.user_id
@@ -45,7 +45,7 @@ class CritiqueRepository
     public function findByFilmId(int $filmId): array
     {
         $query = $this->pdo->prepare(
-            'SELECT c.titre, c.contenu, c.note, u.pseudo
+            'SELECT c.titre, c.contenu, c.note, c.created_at, u.pseudo
              FROM critiques c
              JOIN users u ON u.id = c.user_id
              WHERE c.film_id = :film_id
