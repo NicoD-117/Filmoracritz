@@ -1,5 +1,5 @@
 <?php
-//test
+
 use function App\entite\requireRole;
 
 
