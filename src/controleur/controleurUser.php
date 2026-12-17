@@ -37,5 +37,10 @@ class UserControleur
         return $this->serviceUser->creerUser($pseudo,$email,$mdp);
     }
 
+    public function deleteUser(int $id): void
+    {
+        $this->serviceUser->deleteUser($id);
+    }
+
 }
 ?>
