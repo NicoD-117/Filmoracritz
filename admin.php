@@ -26,7 +26,6 @@ $query = $pdo->prepare(
 $query->execute();
 $critiques = $query->fetchAll(PDO::FETCH_ASSOC);
 
-/* ---------- Petits calculs pour les cartes de statistiques ---------- */
 $nbUsers     = count($users);
 $nbCritiques = count($critiques);
 $nbAdmins    = count(array_filter($users, fn($u) => $u["role"] === "admin"));
@@ -34,10 +33,8 @@ $nbAdmins    = count(array_filter($users, fn($u) => $u["role"] === "admin"));
 require __DIR__ . "/templates/header.php";
 ?>
 
-<!-- Icônes Bootstrap -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <style>
-   /*  /* ================= FOND DE LA PAGE ================= */
     body {
         background: linear-gradient(135deg, #0f2027 0%, #203a43 35%, #2c5364 70%, #3a2c64 100%);
         background-attachment: fixed;
@@ -45,10 +42,10 @@ require __DIR__ . "/templates/header.php";
     }
 
     body::before,
-    body::after { (
+    body::after {
         content: "";
         position: fixed;
-        z-index: -1;) 
+        z-index: -1;
         border-radius: 50%;
         filter: blur(90px);
         opacity: .45;
@@ -59,7 +56,6 @@ require __DIR__ . "/templates/header.php";
     header, footer, footer a, header .nav-link { color: #e9eef3 !important; }
     header, footer { border-color: rgba(255, 255, 255, .15) !important; }
 
-    /* ================= BANDEAU DU HAUT ================= */
     .admin-hero {
         background: rgba(255, 255, 255, .10);
         backdrop-filter: blur(14px);
@@ -69,7 +65,6 @@ require __DIR__ . "/templates/header.php";
         animation: apparition .6s ease both;
     }
 
-    /* ================= CARTES DE STATISTIQUES (verre teinté bleu nuit) ================= */
     .stat-card {
         background: rgba(20, 40, 60, .55);
         backdrop-filter: blur(14px);
@@ -94,13 +89,11 @@ require __DIR__ . "/templates/header.php";
         justify-content: center;
         font-size: 1.6rem;
     }
-    /* Icônes : fond translucide au lieu du fond clair de Bootstrap */
     .stat-icon.bg-primary-subtle { background: rgba(47, 147, 205, .25) !important; color: #6cc3f5 !important; }
     .stat-icon.bg-success-subtle { background: rgba(46, 204, 113, .22) !important; color: #5fe39a !important; }
     .stat-icon.bg-danger-subtle  { background: rgba(231, 76, 60, .25) !important;  color: #ff8a7d !important; }
     .stat-icon.bg-warning-subtle { background: rgba(255, 193, 7, .22) !important;  color: #ffd75e !important; }
 
-    /* ================= CARTES DES TABLEAUX ================= */
     .admin-card {
         background: rgba(20, 40, 60, .55);
         backdrop-filter: blur(14px);
@@ -118,7 +111,6 @@ require __DIR__ . "/templates/header.php";
         color: #fff;
     }
 
-    /* Tableaux : on change les variables Bootstrap pour passer en sombre */
     .admin-card .table {
         --bs-table-color: #e2e8f0;
         --bs-table-bg: transparent;
@@ -137,11 +129,9 @@ require __DIR__ . "/templates/header.php";
     }
     .admin-card tbody td { padding: .9rem 1rem; }
 
-    /* Texte grisé (ID, messages vides...) un peu plus clair pour rester lisible */
     .admin-card .text-muted,
     .stat-card .text-muted { color: #94a3b8 !important; }
 
-    /* Champ de recherche sombre */
     .admin-card .form-control {
         background: rgba(255, 255, 255, .08);
         border: 1px solid rgba(255, 255, 255, .18);
@@ -155,14 +145,12 @@ require __DIR__ . "/templates/header.php";
         color: #fff;
     }
 
-    /* Badge "Film n°" : version sombre */
     .admin-card .badge.bg-light {
         background: rgba(255, 255, 255, .10) !important;
         color: #e2e8f0 !important;
         border-color: rgba(255, 255, 255, .2) !important;
     }
 
-    /* Boutons : couleurs un peu plus claires pour bien ressortir sur le fond sombre */
     .admin-card .btn-outline-primary { color: #6cc3f5; border-color: #3b9fd8; }
     .admin-card .btn-outline-primary:hover { background: #2f93cd; color: #fff; }
     .admin-card .btn-outline-danger  { color: #ff8a7d; border-color: #e5604f; }
@@ -170,7 +158,6 @@ require __DIR__ . "/templates/header.php";
     .admin-card .btn-outline-warning { color: #ffd75e; border-color: #e0ac00; }
     .admin-card .btn-outline-warning:hover { background: #ffc107; color: #212529; }
 
-    /* Avatar rond avec dégradé */
     .avatar {
         width: 38px;
         height: 38px;
@@ -193,18 +180,15 @@ require __DIR__ . "/templates/header.php";
         white-space: nowrap;
     }
 
-    /* Critique épinglée : fond doré translucide */
     .ligne-epinglee { --bs-table-bg: rgba(255, 193, 7, .12) !important; }
 
-    /* ================= ANIMATION D'APPARITION ================= */
     @keyframes apparition {
         from { opacity: 0; transform: translateY(20px); }
         to   { opacity: 1; transform: translateY(0); }
-    } */
+    }
 </style>
 <div class="container my-4">
 
-    <!-- ================= BANDEAU DU HAUT ================= -->
     <div class="admin-hero p-4 p-md-5 mb-4 d-flex flex-wrap justify-content-between align-items-center">
         <div>
             <h1 class="fw-bold mb-1"><i class="bi bi-shield-lock-fill me-2"></i>Espace administrateur</h1>
@@ -216,7 +200,6 @@ require __DIR__ . "/templates/header.php";
         </span>
     </div>
 
-    <!-- ================= CARTES DE STATISTIQUES ================= -->
     <div class="row g-3 mb-4">
 
         <div class="col-12 col-md-4">
@@ -257,7 +240,6 @@ require __DIR__ . "/templates/header.php";
 
     </div>
 
-    <!-- ================= UTILISATEURS ================= -->
     <div class="card admin-card mb-4">
         <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
             <h2 class="h5 mb-0"><i class="bi bi-people me-2 text-primary"></i>Utilisateurs</h2>
@@ -331,7 +313,6 @@ require __DIR__ . "/templates/header.php";
         </div>
     </div>
 
-    <!-- ================= CRITIQUES ================= -->
     <div class="card admin-card">
         <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
             <h2 class="h5 mb-0"><i class="bi bi-chat-square-text me-2 text-success"></i>Critiques</h2>
@@ -428,7 +409,6 @@ require __DIR__ . "/templates/header.php";
 </div>
 
 <script>
-// Cache les lignes qui ne contiennent pas le texte tapé dans la recherche
 function filtrer(texte, idTableau) {
     texte = texte.toLowerCase();
     document.querySelectorAll('#' + idTableau + ' tbody tr').forEach(function (ligne) {
