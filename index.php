@@ -49,23 +49,4 @@ $movies = $filmRepository->findAll();
       </div>
 </div>
 
-<!-- <div class="container px-4 py-5" id="featured-3">
-    <h2 class="pb-2 border-bottom">Sélection de films</h2>
-    
-    <div class="row">
-        
-        <div class="col-md-4 my-2">
-          <div class="card w-100">
-            <img src="https://placehold.co/600x400?text=Exemple" class="card-img-top" alt="Exemple">
-            <div class="card-body">
-              <h5 class="card-title">Titanic</h5>
-              <a href="movie_critique.php?id=3" class="btn btn-primary">Voir la fiche</a>
-            </div>
-          </div>
-        </div>
-        
-      
-      </div>
-</div> -->
-
 <?php require_once __DIR__ . "/templates/footer.php"; ?>
