@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/src/config/config.php';
-require_once __DIR__ . '/src/database/pdo.php';
+require_once __DIR__ . '/src/database/Database.php';
 
 $errors = [];
 $messages = [];

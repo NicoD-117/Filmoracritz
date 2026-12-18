@@ -30,6 +30,7 @@ require_once __DIR__ . "/../src/config/config.php";
         <li><a href="<?= BASE_URL ?>index.php" class="nav-link px-2 link-secondary">Accueil</a></li>
         <li><a href="<?= BASE_URL ?>films.php" class="nav-link px-2">Films</a></li>
         <li><a href="<?= BASE_URL ?>contact.php" class="nav-link px-2">Contact</a></li>
+        <li><a href="<?= BASE_URL ?>admin.php" class="nav-link px-2">Admin</a></li>
       </ul>
 
       <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">

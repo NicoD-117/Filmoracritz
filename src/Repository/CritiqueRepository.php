@@ -45,7 +45,7 @@ class CritiqueRepository
     public function findByFilmId(int $filmId): array
     {
         $query = $this->pdo->prepare(
-            'SELECT c.titre, c.contenu, c.note, c.created_at, u.pseudo
+            'SELECT c.id, c.titre, c.contenu, c.note, c.created_at, u.pseudo
              FROM critiques c
              JOIN users u ON u.id = c.user_id
              WHERE c.film_id = :film_id
@@ -55,5 +55,22 @@ class CritiqueRepository
         $query->execute();
 
         return $query->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function create(int $filmId, int $userId, string $titre, string $contenu, int $note): int
+    {
+        $query = $this->pdo->prepare(
+            'INSERT INTO critiques (titre, contenu, note, user_id, film_id, created_at, updated_at)
+             VALUES (:titre, :contenu, :note, :user_id, :film_id, NOW(), NOW())'
+        );
+        $query->execute([
+            ':titre'   => $titre,
+            ':contenu' => $contenu,
+            ':note'    => $note,
+            ':user_id' => $userId,
+            ':film_id' => $filmId,
+        ]);
+
+        return (int) $this->pdo->lastInsertId();
     }
 }
