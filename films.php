@@ -1,16 +1,18 @@
 <?php
 
-use App\Database\Database;
-use App\Repository\FilmRepository;
 
-require_once __DIR__ . '/src/database/pdo.php';
+require_once __DIR__ . "/vendor/autoload.php";
 require_once __DIR__ . '/src/Repository/FilmRepository.php';
+
+use App\database\Database;
+use App\Repository\FilmRepository;
 
 $films = [];
 $error = '';
 
 try {
-    $repository = new FilmRepository(Database::getConnection());
+    $pdo = Database::getConnection();
+    $repository = new FilmRepository($pdo);
     $films = $repository->findAll();
 } catch (RuntimeException $exception) {
     $error = 'Impossible de charger les films pour le moment.';
