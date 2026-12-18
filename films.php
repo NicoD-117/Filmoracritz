@@ -6,13 +6,22 @@ use App\Repository\FilmRepository;
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/src/Repository/FilmRepository.php';
 
+$terme = trim((string) ($_GET['q'] ?? ''));
+$terme = mb_substr($terme, 0, 100);
+
 $films = [];
 $error = '';
 
 try {
     $repository = new FilmRepository(Database::getConnection());
-    $films = $repository->findAll();
-} catch (RuntimeException $exception) {
+
+    if ($terme !== '') {
+        $films = $repository->search($terme);
+    } else {
+        $films = $repository->findAll();
+    }
+} catch (Throwable $exception) {
+    error_log($exception->getMessage());
     $error = 'Impossible de charger les films pour le moment.';
 }
 
@@ -20,10 +29,22 @@ require_once __DIR__ . '/templates/header.php';
 ?>
 <h1>Films</h1>
 
+<?php if ($terme !== '' && $error === ''): ?>
+    <p class="text-muted">
+        <?= count($films) ?> résultat<?= count($films) > 1 ? 's' : '' ?>
+        pour « <?= htmlspecialchars($terme, ENT_QUOTES, 'UTF-8') ?> »
+        — <a href="films.php">Voir tous les films</a>
+    </p>
+<?php endif; ?>
+
 <?php if ($error !== ''): ?>
     <p class="alert alert-warning"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
 <?php elseif (!$films): ?>
-    <p>Aucun film pour le moment.</p>
+    <p>
+        <?= $terme !== ''
+            ? 'Aucun film trouvé pour « ' . htmlspecialchars($terme, ENT_QUOTES, 'UTF-8') . ' ».'
+            : 'Aucun film pour le moment.' ?>
+    </p>
 <?php else: ?>
     <div class="row">
         <?php foreach ($films as $film): ?>

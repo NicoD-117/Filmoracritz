@@ -30,11 +30,15 @@ require_once __DIR__ . "/../src/config/config.php";
         <li><a href="<?= BASE_URL ?>index.php" class="nav-link px-2 link-secondary">Accueil</a></li>
         <li><a href="<?= BASE_URL ?>films.php" class="nav-link px-2">Films</a></li>
         <li><a href="<?= BASE_URL ?>contact.php" class="nav-link px-2">Contact</a></li>
-        <li><a href="<?= BASE_URL ?>admin.php" class="nav-link px-2">Admin</a></li>
+        <?php if (($_SESSION['role'] ?? '') === 'admin') : ?>
+          <li><a href="<?= BASE_URL ?>admin.php" class="nav-link px-2">Admin</a></li>
+        <?php endif; ?>
       </ul>
 
-      <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">
-          <input type="search" class="form-control" placeholder="Search..." aria-label="Search">
+      <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search" method="get" action="films.php">
+        <input type="search" name="q" class="form-control" placeholder="Rechercher un film ou une catégorie..."
+            aria-label="Rechercher" maxlength="100"
+            value="<?= htmlspecialchars($_GET['q'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
       </form>
 
       <div class="col-md-3 text-end">
